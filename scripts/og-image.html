@@ -1,0 +1,48 @@
+<!doctype html>
+<!--
+  Source of public/og-image.png (1200x630). After editing, redraw it from the project root with Chrome or Edge:
+  chrome --headless=new --hide-scrollbars --allow-file-access-from-files --force-device-scale-factor=1
+         --window-size=1200,630 --screenshot=<full path>/public/og-image.png file:///<full path>/scripts/og-image.html
+  If the fonts come out as a plain serif, the folder path is too long for the browser: copy the project
+  to a shorter path first.
+  Key content stays inside the middle 630x630, because some apps crop previews to a square.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Display; src: url('../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2'); font-weight: 200 800; }
+  @font-face { font-family: Text; src: url('../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2'); font-weight: 400 700; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #050b18; }
+  svg { display: block; }
+  .name { font: 800 150px Display; letter-spacing: -5px; fill: #f2f5fa; }
+  .line { font: 450 36px Display; letter-spacing: -0.5px; fill: #ffc95c; }
+  .small { font: 600 22px Text; letter-spacing: 2px; fill: #9fb0c9; }
+</style>
+</head>
+<body>
+<svg width="1200" height="630" viewBox="0 0 1200 630">
+  <g id="pillars"></g>
+  <text class="name" x="600" y="205" text-anchor="middle">Eruthaya</text>
+  <text class="name" x="600" y="338" text-anchor="middle">Raj</text>
+  <rect x="570" y="370" width="60" height="4" fill="#f2a516"/>
+  <text class="line" x="600" y="427" text-anchor="middle">Making mutual funds make sense.</text>
+  <text class="small" x="600" y="478" text-anchor="middle">NISM-certified | Coimbatore</text>
+</svg>
+<script>
+  // Heights rise and fall on purpose: nothing here should read as a chart of returns.
+  var heights = [62, 96, 48, 84, 36, 108, 70, 44, 92, 58, 76, 34, 88, 52, 100, 40];
+  var group = document.getElementById('pillars');
+  for (var i = 0; i < 40; i += 1) {
+    var height = heights[(i * 7) % heights.length];
+    var bar = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    bar.setAttribute('x', 6 + i * 30);
+    bar.setAttribute('y', 630 - height);
+    bar.setAttribute('width', 16);
+    bar.setAttribute('height', height);
+    bar.setAttribute('fill', i % 6 === 2 ? '#f2a516' : i % 2 ? '#13264a' : '#1b3563');
+    group.appendChild(bar);
+  }
+</script>
+</body>
+</html>

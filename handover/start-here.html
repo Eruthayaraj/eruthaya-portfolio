@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>START HERE: your website</title>
+<style>
+  body { margin: 0 auto; max-width: 44rem; padding: 1.5rem 1.25rem 4rem; font: 1.05rem/1.65 system-ui, sans-serif; color: #14213a; background: #fff; }
+  h1 { font-size: 2rem; line-height: 1.2; }
+  h2 { margin-top: 3rem; border-bottom: 3px solid #f2a516; padding-bottom: .25rem; font-size: 1.5rem; }
+  h3 { margin-top: 2rem; font-size: 1.15rem; }
+  li { margin-bottom: .6rem; }
+  code { background: #eef2f8; border-radius: 4px; padding: .1rem .35rem; font-size: 1em; overflow-wrap: anywhere; }
+  .note { border-left: 4px solid #f2a516; background: #fff6e5; padding: .75rem 1rem; }
+  table { border-collapse: collapse; width: 100%; margin: .5rem 0 1rem; }
+  th, td { border: 1px solid #b9c4d8; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  pre { background: #eef2f8; border-radius: 4px; padding: .75rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .keybox { border: 1px solid #b9c4d8; border-radius: 6px; padding: 1rem; }
+  button { font: inherit; font-weight: 600; min-height: 2.75rem; padding: .4rem 1.1rem; margin: .25rem .5rem .25rem 0; border: 1px solid #14213a; border-radius: 4px; background: #f2a516; cursor: pointer; }
+  input { width: 100%; box-sizing: border-box; font: 1rem ui-monospace, monospace; min-height: 2.75rem; padding: .4rem .6rem; }
+  @media print { body { font-size: 11pt; max-width: none; padding: 0; } button, .keybox { display: none; } h2, h3 { break-after: avoid; } li { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<h1>START HERE</h1>
+<p>This guide puts your website on the internet and shows you how to change it. You need only a web browser and an email address. Nothing has to be installed. The website's files are kept on <b>GitHub</b>, and <b>Cloudflare</b> builds the website from them.</p>
+<p class="note">Cloudflare sometimes renames buttons or moves menus. If a name below is a little different on your screen, pick the closest one.</p>
+
+<h2>Before you begin</h2>
+<p>Unzip the package you received (right-click it, then <b>Extract All</b>). Inside you will find this page and a folder called <code>website-code</code>.</p>
+
+<h2>Part 1: Put the site online</h2>
+<h3>Step 1. Make a GitHub account and a Cloudflare account</h3>
+<ol>
+  <li>Go to <code>github.com</code> and sign up, or sign in.</li>
+  <li>Go to <code>dash.cloudflare.com</code> and sign up, or sign in.</li>
+  <li>For both, use the <b>website owner's own email address</b>, so the site belongs to them. Confirm the email if you are asked.</li>
+  <li>If someone is helping you, do not share your password. Invite them instead: on GitHub, as a <b>collaborator</b> (in your repository, after step 2: <b>Settings</b>, then <b>Collaborators</b>).</li>
+</ol>
+<h3>Step 2. Make a repository (a folder on GitHub)</h3>
+<ol>
+  <li>On GitHub, click <b>+</b> at the top, then <b>New repository</b>.</li>
+  <li>Name it, for example <code>eruthaya-portfolio</code>.</li>
+  <li>Choose <b>Private</b>.</li>
+  <li><b>Do not</b> add a README, a .gitignore or a licence. Leave the repository empty.</li>
+  <li>Click <b>Create repository</b>.</li>
+</ol>
+<h3>Step 3. Put the code in the repository</h3>
+<ol>
+  <li>On the empty repository page, click <b>uploading an existing file</b>.</li>
+  <li>On your computer, open the <code>website-code</code> folder. Select everything <b>inside</b> it (press <b>Ctrl+A</b>), not the folder itself. On a Mac, first press <b>Cmd+Shift+.</b> to show hidden files, then <b>Cmd+A</b>.</li>
+  <li>Drag the selected files and folders into the GitHub page.</li>
+  <li>Wait until all the files are listed, then click <b>Commit changes</b>.</li>
+  <li>Check: you must see <code>package.json</code> on the first page of the repository, not inside another folder.</li>
+</ol>
+<div class="note">
+  <p><b>Only if you already use Git:</b> instead of dragging, open a terminal inside the <code>website-code</code> folder and run these. Replace <code>YOUR-NAME</code> with your GitHub user name.</p>
+<pre><code>git init
+git add .
+git commit -m "First version of the website"
+git branch -M main
+git remote add origin https://github.com/YOUR-NAME/eruthaya-portfolio.git
+git push -u origin main</code></pre>
+</div>
+<h3>Step 4. Connect Cloudflare to GitHub</h3>
+<p class="note"><b>Do not choose drag and drop.</b> A project made that way can never be connected to GitHub. Cloudflare may also push you towards <b>Workers</b>: do not follow that, look for the <b>Pages</b> link at the bottom of the screen.</p>
+<ol>
+  <li>In Cloudflare's menu, open <b>Workers &amp; Pages</b>.</li>
+  <li>Click <b>Create application</b>. At the bottom, click <b>Get started</b> (next to the words about Pages) or <b>Continue to Pages</b>.</li>
+  <li>Choose <b>Import an existing Git repository</b>, then <b>GitHub</b>, and allow access. When GitHub asks which repositories, choose <b>Only select repositories</b> and pick your repository.</li>
+  <li>Select the repository and click <b>Begin setup</b>.</li>
+  <li>Fill in the settings exactly like this:
+    <table>
+      <tr><th>Setting</th><th>What to enter</th></tr>
+      <tr><td>Project name</td><td>for example <code>eruthaya-raj</code>. Your address will be <code>that-name.pages.dev</code>.</td></tr>
+      <tr><td>Production branch</td><td><code>main</code></td></tr>
+      <tr><td>Build command</td><td><code>npm run build</code></td></tr>
+      <tr><td>Build output directory</td><td><code>dist</code></td></tr>
+    </table>
+  </li>
+  <li>Click <b>Save and Deploy</b> and wait a few minutes until it says it succeeded.</li>
+</ol>
+<p><b>Your website is now visible to everyone.</b> The next steps switch on the private editing page.</p>
+<h3>Step 5. Make a storage space</h3>
+<ol>
+  <li>In the menu, open <b>Storage &amp; databases</b>, then <b>Workers KV</b>.</li>
+  <li>Click <b>Create instance</b> (on some screens: <b>Create namespace</b>).</li>
+  <li>Name it <code>portfolio-data</code> and click <b>Create</b>.</li>
+</ol>
+<h3>Step 6. Connect the storage to the website</h3>
+<ol>
+  <li>Go back to <b>Workers &amp; Pages</b> and open your project.</li>
+  <li>Open <b>Settings</b>, then <b>Bindings</b>, then <b>Add</b>, then <b>KV namespace</b>.</li>
+  <li>For <b>Variable name</b> type exactly <code>PORTFOLIO_KV</code> (capital letters, with the underscore).</li>
+  <li>For <b>KV namespace</b> choose <code>portfolio-data</code>, then click <b>Save</b>.</li>
+</ol>
+<h3>Step 7. Set your password and a secret key</h3>
+<p>In your project open <b>Settings</b>, then <b>Variables and Secrets</b>, then <b>Add</b>. Add these two for <b>Production</b>. For both, choose the type <b>Secret</b> (or click <b>Encrypt</b>), then <b>Save</b>.</p>
+<ol>
+  <li>Name <code>ADMIN_PASSWORD</code>. Value: a password you invent, <b>at least 16 characters</b>. Save it in a password manager. You will use it to edit the site.</li>
+  <li>Name <code>SESSION_SECRET</code>. Value: a long random key. Make one with the button below.</li>
+</ol>
+<p class="note">Type these two <b>only in Cloudflare</b>. Never put them in GitHub or in any file of the website.</p>
+<div class="keybox">
+  <p><b>Key maker.</b> The key is made on this computer and is not sent anywhere.</p>
+  <button type="button" id="make">Create a key</button>
+  <button type="button" id="copy">Copy</button>
+  <input id="key" readonly aria-label="Your new secret key" placeholder="Press Create a key">
+  <p id="said" role="status"></p>
+  <noscript><p>Your browser has scripts switched off. Type at least 40 random letters and numbers instead.</p></noscript>
+</div>
+<h3>Step 8. Deploy once more</h3>
+<p class="note">This step is needed. The settings from steps 6 and 7 only work after a new deployment.</p>
+<ol>
+  <li>Open your project and go to <b>Deployments</b>.</li>
+  <li>On the latest deployment, open the menu (<b>...</b>) and click <b>Retry deployment</b>.</li>
+  <li>Wait until it succeeds.</li>
+</ol>
+<h3>Step 9. Check that it works</h3>
+<ol>
+  <li>Open your address with <code>/admin</code> at the end, for example <code>https://eruthaya-raj.pages.dev/admin</code>.</li>
+  <li>Type your <code>ADMIN_PASSWORD</code> and click <b>Log in</b>. You should see "Edit your website".</li>
+  <li>Save this address in your bookmarks.</li>
+</ol>
+
+<h2>How automatic updates work</h2>
+<ul>
+  <li>When a file is changed on GitHub, or someone pushes to <code>main</code>, the website updates by itself in a few minutes. You do not need to do anything in Cloudflare.</li>
+  <li>Changes to the photo, words, ARN and sections are made on <code>/admin</code> (Part 2). They do not need GitHub, and a new update from GitHub does not erase them.</li>
+  <li>If a build fails, the old website keeps running.</li>
+  <li>To go back to an earlier version: open <b>Deployments</b>, find an older successful one, open its menu (<b>...</b>) and choose <b>Rollback to this deployment</b>.</li>
+  <li>Changes on other branches get their own preview addresses. These are <b>public to anyone who has the link</b>.</li>
+</ul>
+
+<h2>Part 2: Everyday changes</h2>
+<p>Open your <code>/admin</code> page, on a phone or a computer, and log in. You are logged out after 2 hours.</p>
+<h3>Change the photo</h3>
+<ol><li>Under <b>Photo</b>, choose a picture. The middle of it is cut to a square.</li><li>Click <b>Use this photo</b>. The photo is saved at once.</li></ol>
+<h3>Add your ARN number</h3>
+<ol><li>Open <b>Contact and ARN</b>.</li><li>Type only the digits of your ARN.</li><li>Click <b>Save</b> at the bottom.</li></ol>
+<h3>Change or remove the WhatsApp button</h3>
+<ol><li>Open <b>Contact and ARN</b>.</li><li>Change <b>WhatsApp number</b> (include the country code, for example +91), or empty the box to remove the button.</li><li>Click <b>Save</b>.</li></ol>
+<h3>Change the words</h3>
+<ol><li>Open <b>Page text</b> or <b>Strengths</b>.</li><li>Change the words. <b>Use original</b> brings back the first version.</li><li>Click <b>Save</b>.</li></ol>
+<h3>Add a new section</h3>
+<ol>
+  <li>Open <b>Extra sections</b>.</li>
+  <li>Under <b>Add section</b>, choose <b>Text</b>, <b>Certificates</b> or <b>Questions and answers</b>.</li>
+  <li>Type a heading and fill in the boxes.</li>
+  <li>Use <b>Move up</b> and <b>Move down</b> to change the order, or <b>Hide</b> to keep it without showing it.</li>
+  <li>Click <b>Save</b>. The section appears just above the Contact part.</li>
+</ol>
+<p>Changes can take up to a minute to show. Reload your website to see them.</p>
+
+<h2>Part 3: If something goes wrong</h2>
+<h3>The build failed</h3>
+<p>In your project, check the build settings: the build command is <code>npm run build</code> and the build output directory is <code>dist</code>. On GitHub, check that <code>package.json</code> is on the first page of the repository, not inside another folder. Then retry the deployment. The build log in <b>Deployments</b> shows what went wrong.</p>
+<h3>The /admin page says it is not switched on</h3>
+<p>Check that the binding is named exactly <code>PORTFOLIO_KV</code> (step 6), that both <code>ADMIN_PASSWORD</code> and <code>SESSION_SECRET</code> exist (step 7), and that you deployed again afterwards (step 8).</p>
+<h3>You forgot the password</h3>
+<p>In Cloudflare, open your project, then <b>Settings</b>, then <b>Variables and Secrets</b>. Change <code>ADMIN_PASSWORD</code>, then go to <b>Deployments</b> and click <b>Retry deployment</b> (step 8). To also log out every phone and computer, change <code>SESSION_SECRET</code> at the same time.</p>
+<h3>"Too many attempts"</h3>
+<p>After 5 wrong passwords, wait 15 minutes.</p>
+<h3>The photo is not accepted</h3>
+<p>Some phone formats cannot be opened by every browser. Choose a JPEG, or take a screenshot of the photo and choose the screenshot. Files must be under 25 MB.</p>
+<h3>My change does not show</h3>
+<p>Wait one minute, then reload the website.</p>
+<p class="note">Your photo and your changes live in Cloudflare's storage, so updating the code on GitHub does not erase them.</p>
+
+<h2>Part 4: Rules to follow</h2>
+<ul>
+  <li>Enter an ARN <b>only after AMFI has issued it to you</b>. Passing the exam alone is not an ARN.</li>
+  <li><b>Never promise or suggest guaranteed returns.</b> Avoid words such as "guaranteed", "assured" or "risk-free".</li>
+  <li>The line about market risks at the bottom of the website always stays.</li>
+  <li>Do not share your password.</li>
+</ul>
+
+<script>
+  (function () {
+    var key = document.getElementById('key');
+    var said = document.getElementById('said');
+    document.getElementById('make').addEventListener('click', function () {
+      var bytes = crypto.getRandomValues(new Uint8Array(32));
+      key.value = btoa(String.fromCharCode.apply(null, bytes));
+      said.textContent = 'Key created. Press Copy.';
+    });
+    document.getElementById('copy').addEventListener('click', function () {
+      if (!key.value) { said.textContent = 'Press "Create a key" first.'; return; }
+      key.select();
+      var fallback = function () {
+        said.textContent = document.execCommand('copy') ? 'Copied.' : 'Press Ctrl+C to copy.';
+      };
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(key.value).then(function () { said.textContent = 'Copied.'; }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

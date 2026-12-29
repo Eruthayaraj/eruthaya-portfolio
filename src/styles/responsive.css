@@ -1,0 +1,79 @@
+/* ---------- wide screens ---------- */
+@media (min-width: 52.01rem) {
+  .about__grid {
+    grid-template-columns: 1fr 1.6fr;
+  }
+
+  .sip__widget {
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+  }
+
+  .cert__grid {
+    grid-template-columns: auto minmax(0, 24rem);
+    justify-content: space-between;
+  }
+}
+
+/* Below this the name and a corner portrait would collide, so the portrait stacks above. */
+@media (max-width: 70rem) {
+  .portrait {
+    position: static;
+    width: 7.5rem;
+    margin-bottom: 1.75rem;
+  }
+}
+
+/* ---------- narrow screens ---------- */
+@media (max-width: 52rem) {
+  .site-nav a:not(:last-child) {
+    display: none;
+  }
+
+  /* Icon only on phones; the label stays available to screen readers. */
+  .wa-float {
+    padding: 0.75rem;
+  }
+
+  .wa-float__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Copy sits low on phones, so the scrim rises from the bottom instead. */
+  .scrim {
+    background: linear-gradient(rgba(5, 11, 24, 0.35) 0%, rgba(5, 11, 24, 0.55) 55%, rgba(5, 11, 24, 0.85) 100%);
+  }
+
+  .hero {
+    align-items: flex-end;
+    padding-block: 6rem 2.5rem;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.12em;
+  }
+
+  .eyebrow::before {
+    display: none;
+  }
+
+  .hero__lead {
+    color: var(--text-primary);
+  }
+
+  .passage {
+    align-items: flex-end;
+    padding-bottom: 3rem;
+  }
+
+  .passage__body {
+    padding-block: 1.25rem;
+    padding-right: 1rem;
+    background: rgba(5, 11, 24, 0.86);
+  }
+}

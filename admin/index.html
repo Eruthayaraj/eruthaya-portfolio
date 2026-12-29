@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Edit your website</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="./admin.ts"></script>
+  </head>
+  <body>
+    <main class="admin">
+      <header class="admin__head">
+        <h1>Edit your website</h1>
+        <a href="/" target="_blank" rel="noopener">View site</a>
+      </header>
+      <noscript><p>This page needs JavaScript.</p></noscript>
+      <p class="status" data-status role="status" aria-live="polite"></p>
+
+      <form class="login" data-login method="post" hidden>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <button class="button" type="submit">Log in</button>
+      </form>
+
+      <div data-panel hidden>
+        <details class="group" open>
+          <summary>Photo</summary>
+          <div class="group__body">
+            <div class="preview">
+              <span data-monogram aria-hidden="true">ER</span>
+              <img data-preview alt="Your portrait" width="160" height="160" hidden />
+            </div>
+            <label for="photo">Choose a photo from this phone or computer</label>
+            <input id="photo" type="file" accept="image/*" />
+            <p class="hint">The middle of the picture is cut to a square. A JPEG or a screenshot always works.</p>
+            <div class="actions">
+              <button class="button" type="button" data-upload hidden>Use this photo</button>
+              <button class="button button--ghost" type="button" data-delete hidden>Remove photo</button>
+            </div>
+          </div>
+        </details>
+
+        <form data-editor novalidate>
+          <details class="group">
+            <summary>Contact and ARN</summary>
+            <div class="group__body">
+              <label for="email">Email shown on the website</label>
+              <input id="email" type="email" maxlength="254" autocomplete="off" data-path="email" />
+              <label for="phone">Phone shown on the website</label>
+              <input id="phone" type="tel" maxlength="20" autocomplete="off" data-path="phone" />
+              <label for="whatsapp">WhatsApp number</label>
+              <input id="whatsapp" type="tel" maxlength="20" autocomplete="off" data-path="whatsapp" />
+              <p class="hint">Include the country code, for example +91. Leave empty to remove the WhatsApp button.</p>
+              <label for="arn">ARN number (digits only)</label>
+              <input id="arn" inputmode="numeric" maxlength="10" autocomplete="off" data-path="arn" />
+              <p class="hint">Fill this in only after AMFI has issued your ARN. Until then leave it empty.</p>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary>Page text</summary>
+            <div class="group__body">
+              <p class="reminder">Do not promise or suggest guaranteed returns.</p>
+              <div data-texts></div>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary>Strengths</summary>
+            <div class="group__body">
+              <label for="strengths">One strength on each line (up to 15)</label>
+              <textarea id="strengths" rows="10" data-path="strengths"></textarea>
+              <p class="hint">Delete every line to hide the list.</p>
+              <button class="button button--ghost" type="button" data-reset-strengths>Use original</button>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary>Extra sections</summary>
+            <div class="group__body">
+              <p class="reminder">Do not promise or suggest guaranteed returns.</p>
+              <p class="hint">New sections appear on the website just above the Contact part.</p>
+              <div data-sections></div>
+              <p class="label">Add section</p>
+              <div class="actions">
+                <button class="button button--ghost" type="button" data-add="text">Text</button>
+                <button class="button button--ghost" type="button" data-add="certificates">Certificates</button>
+                <button class="button button--ghost" type="button" data-add="faq">Questions and answers</button>
+              </div>
+            </div>
+          </details>
+
+          <div class="savebar">
+            <p data-state role="status" aria-live="polite">No changes yet.</p>
+            <button class="button" type="submit" data-save>Save</button>
+          </div>
+        </form>
+
+        <button class="button button--ghost" type="button" data-logout>Log out</button>
+      </div>
+    </main>
+  </body>
+</html>

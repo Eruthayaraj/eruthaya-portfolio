@@ -1,0 +1,220 @@
+/* ---------- scene layers ---------- */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+
+.scene canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Left-hand scrim keeps copy at AA contrast over lit pillars. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 11, 24, 0.9) 0%,
+    rgba(5, 11, 24, 0.72) 30%,
+    rgba(5, 11, 24, 0.15) 58%,
+    rgba(5, 11, 24, 0) 100%
+  );
+}
+
+/* ---------- header ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  background: linear-gradient(rgba(5, 11, 24, 0.9), rgba(5, 11, 24, 0));
+  transition: background-color 0.4s;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(5, 11, 24, 0.94);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.375rem;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--marigold-500);
+}
+
+.site-nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  font-size: var(--step-small);
+}
+
+.site-nav a {
+  padding-block: 0.6rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  color: var(--text-primary);
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: 7rem 4rem;
+}
+
+.hero__fallback {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  transition: opacity 1.2s;
+}
+
+/* Static pillar skyline used without WebGL, without JS or with reduced motion. */
+.hero__fallback::before,
+.hero__fallback::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  -webkit-mask-image: linear-gradient(transparent, #000 55%, #000 80%, transparent);
+  mask-image: linear-gradient(transparent, #000 55%, #000 80%, transparent);
+}
+
+.hero__fallback::before {
+  height: 46%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22px, var(--ink-700) 22px 34px, transparent 34px 57px),
+    repeating-linear-gradient(90deg, transparent 0 9px, var(--ink-800) 9px 19px, transparent 19px 41px);
+}
+
+.hero__fallback::after {
+  height: 30%;
+  background:
+    radial-gradient(60% 90% at 72% 100%, rgba(242, 165, 22, 0.34), transparent 70%),
+    repeating-linear-gradient(90deg, transparent 0 61px, rgba(242, 165, 22, 0.28) 61px 67px, transparent 67px 113px);
+}
+
+.has-3d .hero__fallback {
+  opacity: 0;
+}
+
+.hero__inner {
+  position: relative;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 2.5rem;
+  height: 2px;
+  background: var(--marigold-500);
+}
+
+.hero__name {
+  margin-block: 1.5rem 1.25rem;
+  font-size: var(--step-hero);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+}
+
+.hero__name span {
+  display: block;
+}
+
+.hero__name span:last-child {
+  padding-left: 0.55em;
+}
+
+.hero__sub {
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-size: var(--step-hero-sub);
+  font-weight: 350;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--marigold-300);
+  text-wrap: balance;
+}
+
+.hero__lead {
+  max-width: 44ch;
+  margin-top: 1.25rem;
+  color: var(--text-secondary);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: 2.25rem;
+}
+
+.link-quiet {
+  padding-block: 0.6rem;
+  text-decoration: underline;
+  text-decoration-color: var(--marigold-500);
+}
+
+.portrait {
+  position: absolute;
+  top: 0;
+  right: var(--gutter);
+  width: clamp(9rem, 20vw, 19rem);
+  aspect-ratio: 1;
+}
+
+.portrait svg,
+.portrait img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.portrait img {
+  border: 2px solid var(--marigold-500);
+  object-fit: cover;
+}
+
+.portrait.has-photo svg {
+  display: none;
+}
+

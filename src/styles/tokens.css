@@ -1,0 +1,27 @@
+:root {
+  --ink-950: #050b18;
+  --ink-900: #081226;
+  --ink-800: #0d1b36;
+  --ink-700: #13264a;
+  --marigold-500: #f2a516;
+  --marigold-300: #ffc95c;
+  --text-primary: #f2f5fa;
+  --text-secondary: #9fb0c9;
+  --line: rgba(159, 176, 201, 0.16);
+
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
+  --font-text: 'Instrument Sans Variable', system-ui, sans-serif;
+  --step-hero: clamp(3.75rem, min(18vw, 20vh), 14rem);
+  --step-hero-sub: clamp(1.5rem, 3.4vw, 2.75rem);
+  --step-h2: clamp(2.5rem, 6vw, 5rem);
+  --step-h3: clamp(2.25rem, 4.6vw, 4rem);
+  --step-lead: clamp(1.25rem, 2.1vw, 1.875rem);
+  --step-body: clamp(1rem, 1.1vw, 1.125rem);
+  --step-small: 0.875rem;
+
+  --max-width: 80rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --space-section: clamp(6rem, 16vh, 12rem);
+  --radius: 0.25rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,120 @@
+/* ---------- sections the owner adds ---------- */
+.custom {
+  padding-block: var(--space-section);
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.custom__grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.custom__grid > * {
+  min-width: 0;
+}
+
+.custom__body {
+  font-size: var(--step-lead);
+  line-height: 1.5;
+}
+
+.custom__body p + p,
+.custom__desc p + p,
+.custom__answer p + p {
+  margin-top: 1em;
+}
+
+.custom__certs,
+.custom__faq {
+  border-top: 1px solid var(--line);
+}
+
+.custom__certs li {
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.custom__certs h3 {
+  font-size: clamp(1.5rem, 3.6vw, 3rem);
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.custom__date {
+  color: var(--marigold-300);
+}
+
+.custom__desc {
+  max-width: 62ch;
+  color: var(--text-secondary);
+}
+
+.custom__faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.custom__faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.5rem;
+  font-family: var(--font-display);
+  font-size: var(--step-lead);
+  font-weight: 600;
+  line-height: 1.25;
+  list-style: none;
+  cursor: pointer;
+}
+
+.custom__faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.custom__faq summary::after {
+  content: '+';
+  flex: none;
+  color: var(--marigold-500);
+  font-size: 1.5em;
+  font-weight: 400;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.custom__faq details[open] summary {
+  color: var(--marigold-300);
+}
+
+.custom__faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.custom__answer {
+  max-width: 62ch;
+  padding-bottom: 1.75rem;
+  color: var(--text-secondary);
+}
+
+/* Line breaks typed by the owner show up in these longer texts. */
+.hero__lead,
+.about__text,
+.contact__lead {
+  white-space: pre-line;
+}
+
+@media (min-width: 52.01rem) {
+  .custom--text .custom__grid {
+    grid-template-columns: 1fr 1.6fr;
+  }
+
+  .custom__certs li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+
+  .custom__desc {
+    grid-column: 1 / -1;
+  }
+}
