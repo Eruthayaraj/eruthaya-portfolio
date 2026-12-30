@@ -41,6 +41,25 @@
           </div>
         </details>
 
+        <details class="group">
+          <summary>Certificate images</summary>
+          <div class="group__body">
+            <p class="hint">Before uploading, hide your PAN, date of birth, address, registration or enrolment number and the QR code (cover them or crop them out).</p>
+            <p class="hint">PDFs are not accepted. Take a screenshot of the certificate and choose that. Up to 6 images.</p>
+            <div data-cert-list></div>
+            <label for="cert-image">Choose a certificate image</label>
+            <input id="cert-image" type="file" accept="image/*" />
+            <div data-cert-new hidden>
+              <img data-cert-preview alt="Preview of the chosen certificate" width="160" height="120" />
+              <label for="cert-caption">Caption (shown under the image; also read aloud by screen readers)</label>
+              <input id="cert-caption" maxlength="120" autocomplete="off" />
+              <div class="actions"><button class="button" type="button" data-cert-upload>Add this image</button></div>
+            </div>
+            <div class="actions"><button class="button" type="button" data-cert-save hidden>Save image changes</button></div>
+            <p data-cert-state role="status" aria-live="polite"></p>
+          </div>
+        </details>
+
         <form data-editor novalidate>
           <details class="group">
             <summary>Contact and ARN</summary>

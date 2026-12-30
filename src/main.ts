@@ -6,6 +6,7 @@ import './styles/hero.css';
 import './styles/sections.css';
 import './styles/custom.css';
 import './styles/responsive.css';
+import { initCertLightbox } from './certLightbox';
 import { CLASSES, MEDIA, SCENE, SELECTORS } from './constants';
 import { initFloatingContact, initReveals, trackScroll, type SceneState } from './scroll';
 import { initSipWidget } from './sipWidget';
@@ -39,6 +40,7 @@ function boot(): void {
   });
   initSipWidget();
   initFloatingContact();
+  initCertLightbox();
 
   const motion = window.matchMedia(MEDIA.reducedMotion);
   const host = document.querySelector<HTMLElement>(SELECTORS.sceneHost);

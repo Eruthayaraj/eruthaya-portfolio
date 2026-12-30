@@ -1,6 +1,7 @@
 /** Turns saved content and settings into a list of page edits. Pure, so it can be tested in Node. */
 import { SLOT_NAMES, type Content, type Section } from '../shared/content';
-import { ARN_TEXT } from '../src/constants';
+import { API, ARN_TEXT } from '../src/constants';
+import type { CertImageEntry } from './certImages';
 import { LINK_PREVIEW_IMAGE_PATH, WHATSAPP_BASE_URL, WHATSAPP_MESSAGE } from './constants';
 import type { PhotoState } from './photo';
 import { digitsOf } from './settings';
@@ -11,7 +12,7 @@ export type Edit =
   | { kind: 'attribute'; selector: string; name: string; value: string }
   | { kind: 'removeAttribute'; selector: string; name: string }
   /** `markup` is built here from escaped values only. */
-  | { kind: 'inner' | 'before'; selector: string; markup: string }
+  | { kind: 'inner' | 'before' | 'append'; selector: string; markup: string }
   | { kind: 'remove'; selector: string };
 
 const ENTITIES: Readonly<Record<string, string>> = {
@@ -137,6 +138,30 @@ function photoEdits({ hasPhoto, photoVersion }: PhotoState): Edit[] {
   ];
 }
 
-export function buildEdits(content: Content, settings: Settings, photo: PhotoState): Edit[] {
-  return [...contentEdits(content), ...settingsEdits(settings), ...photoEdits(photo)];
+/** With no images there is no edit, so the section stays exactly as built. */
+export function certImageEdits(entries: readonly CertImageEntry[]): Edit[] {
+  if (entries.length === 0) {
+    return [];
+  }
+  const items = entries.map((entry) => {
+    const source = escapeHtml(`${API.certImage}${entry.id}`);
+    const caption = escapeHtml(entry.caption);
+    const size = `width="${escapeHtml(String(entry.width))}" height="${escapeHtml(String(entry.height))}"`;
+    return (
+      `<li><a class="cert__image-link" href="${source}" target="_blank" rel="noopener" data-cert-image>` +
+      `<img src="${source}" alt="${caption}" ${size} loading="lazy" decoding="async"></a>` +
+      `<p class="cert__caption">${caption}</p></li>`
+    );
+  });
+  const markup = `<ul class="cert__images">${items.join('')}</ul>`;
+  return [{ kind: 'append', selector: 'section#certification .wrap', markup }];
+}
+
+export function buildEdits(
+  content: Content,
+  settings: Settings,
+  photo: PhotoState,
+  certImages: readonly CertImageEntry[],
+): Edit[] {
+  return [...contentEdits(content), ...settingsEdits(settings), ...photoEdits(photo), ...certImageEdits(certImages)];
 }

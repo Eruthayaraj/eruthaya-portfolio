@@ -1,6 +1,6 @@
 # Eruthaya Raj: portfolio site
 
-Static site (Vite + TypeScript, three.js) with a small private settings page, built for Cloudflare Pages.
+Static site (Vite + TypeScript, three.js) with a small private settings page, deployed on Cloudflare Workers.
 
 ## Run and test
 
@@ -29,6 +29,10 @@ Open `/admin/` to change the photo, ARN, email, phone, page text, strengths, and
 Certificates or Questions and answers sections. The admin API returns 404 unless `ADMIN_PASSWORD`,
 `SESSION_SECRET` and the `PORTFOLIO_KV` binding are all present.
 
+Certificate images are uploaded under "Certificate images" on `/admin` (at most 6; JPEG, PNG or WebP; 2 MB after the browser
+resizes them) and appear in the "Certified by examination" section; remove sensitive details (PAN, date of birth, address,
+registration or enrolment number, QR code) before uploading.
+
 The WhatsApp number is under Contact and ARN; change it there, or leave it empty to remove the button.
 The link preview image is `public/og-image.png`, drawn from `scripts/og-image.html`.
 
@@ -36,27 +40,22 @@ Edits are rendered on the server (`functions/index.ts`) into the static page. If
 unreadable or invalid, the page is served as built. `index.html` holds the original wording and
 `shared/content.ts` repeats it for the admin page; a test keeps them equal.
 
-## Deployment (GitHub to Cloudflare Pages)
+## Deployment (GitHub to Cloudflare Workers)
 
-The repository is connected to a Cloudflare Pages project through Git integration. A push to `main`
-builds and deploys production; other branches get preview addresses, which are public to anyone who
-has the link. A failed build leaves the previous deployment running.
+The live site is a Cloudflare Worker (`eruthaya-portfolio`) connected to the GitHub repository,
+configured by `wrangler.jsonc`.
 
 | Setting | Value |
 | --- | --- |
-| Production branch | `main` |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
 | Node version | from `.node-version` |
 
-- Set in the dashboard, not in the repository: the KV binding `PORTFOLIO_KV` and the Production
-  secrets `ADMIN_PASSWORD` and `SESSION_SECRET`. Changes apply from the next deployment.
-- Do not add a Wrangler config file with `pages_build_output_dir`: it would replace the dashboard
-  settings.
-- The project must be created by importing the Git repository. A Direct Upload (drag and drop)
-  project can never be switched to Git integration.
-- `npm run build` compiles `functions/` into `dist/_worker.js`, so the local preview serves the same
-  code that is deployed.
+- The `PORTFOLIO_KV` binding comes from `wrangler.jsonc` (Wrangler creates the namespace). The
+  secrets `ADMIN_PASSWORD` and `SESSION_SECRET` are set in the dashboard.
+- `npm run build` compiles `functions/` into `dist/_worker.js`, the Worker's entry point.
+- Cloudflare Pages remains possible (build output `dist`, binding and secrets set in the dashboard).
+  Pages ignores a Wrangler file without `pages_build_output_dir`; do not add that key.
 
 ## Hand-over package
 
@@ -73,6 +72,3 @@ browser.
 
 - KV is eventually consistent: edits can take up to about 60 seconds to appear everywhere, and login
   throttling is best effort.
-- Cloudflare now points new projects at Workers static assets. Pages remains supported, and moving
-  to Workers later means serving `dist` as static assets and routing `/api/*` through a Worker that
-  reuses the modules in `server/`.

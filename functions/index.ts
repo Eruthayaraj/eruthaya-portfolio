@@ -1,4 +1,5 @@
 /** Renders the owner's saved edits into the static home page. Any problem leaves the page as built. */
+import { loadCertImages } from '../server/certImages';
 import { loadContent } from '../server/content';
 import { PAGE_HEADERS, STATUS } from '../server/constants';
 import { readPhotoState } from '../server/photo';
@@ -21,6 +22,8 @@ function apply(page: Response, edits: Edit[]): Response {
           element.removeAttribute(edit.name);
         } else if (edit.kind === 'inner') {
           element.setInnerContent(edit.markup, { html: true });
+        } else if (edit.kind === 'append') {
+          element.append(edit.markup, { html: true });
         } else if (edit.kind === 'before') {
           element.before(edit.markup, { html: true });
         } else {
@@ -39,8 +42,14 @@ async function loadEdits(kv: KVNamespace | undefined, origin: string): Promise<E
     return preview;
   }
   try {
-    const [content, settings, photo] = await Promise.all([loadContent(kv), loadSettings(kv), readPhotoState(kv)]);
-    return content ? [...preview, ...buildEdits(content, settings, photo)] : null;
+    const [content, settings, photo, certImages] = await Promise.all([
+      loadContent(kv),
+      loadSettings(kv),
+      readPhotoState(kv),
+      // An unreadable image list must not hide the owner's other edits.
+      loadCertImages(kv).catch(() => []),
+    ]);
+    return content ? [...preview, ...buildEdits(content, settings, photo, certImages)] : null;
   } catch {
     return null;
   }

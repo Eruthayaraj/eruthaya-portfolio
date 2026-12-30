@@ -22,6 +22,7 @@ const SOURCE_FILES = [
   'tsconfig.json',
   'tsconfig.server.json',
   'vite.config.ts',
+  'wrangler.jsonc',
 ];
 
 // GitHub accepts at most 100 files in one browser upload.

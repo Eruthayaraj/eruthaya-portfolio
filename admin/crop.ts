@@ -1,4 +1,4 @@
-/** Centre-square crop maths for photos resized in the browser. */
+/** Size maths for pictures resized in the browser: square crop for the photo, plain fit for certificates. */
 
 export const PHOTO_SIZE = 1000;
 
@@ -18,5 +18,19 @@ export function squareCrop(width: number, height: number, max: number = PHOTO_SI
     sy: Math.floor((height - side) / 2),
     side,
     size: Math.min(side, max),
+  };
+}
+
+export interface Fit {
+  width: number;
+  height: number;
+}
+
+/** Caps the long edge at `max`, keeps the shape and never enlarges. */
+export function fitBox(width: number, height: number, max: number): Fit {
+  const scale = Math.min(1, max / Math.max(width, height));
+  return {
+    width: Math.max(1, Math.round(width * scale)),
+    height: Math.max(1, Math.round(height * scale)),
   };
 }

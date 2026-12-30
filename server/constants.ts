@@ -4,6 +4,8 @@ export const KV_KEYS = {
   settings: 'settings',
   photo: 'photo',
   content: 'content',
+  certImages: 'cert-images',
+  certImagePrefix: 'cert-image:',
   loginFailPrefix: 'login-fail:',
 } as const;
 
@@ -42,6 +44,13 @@ export const PHOTO_MAX_BYTES = 2 * 1024 * 1024;
 export const JSON_MAX_BYTES = 4 * 1024;
 export const PHOTO_CACHE_CONTROL = 'public, max-age=300';
 
+export const CERT_IMAGE_ID_BYTES = 8;
+export const CERT_IMAGE_ID_PATTERN = /^[a-f0-9]{16}$/;
+/** Room for the form fields sent along with a certificate image. */
+export const CERT_UPLOAD_OVERHEAD_BYTES = 16 * 1024;
+/** Most removed ids one save may carry. */
+export const CERT_REMOVED_MAX = 50;
+
 export const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const;
 export type ImageType = (typeof ALLOWED_IMAGE_TYPES)[number];
 
@@ -56,6 +65,7 @@ export const STATUS = {
   unauthorized: 401,
   forbidden: 403,
   notFound: 404,
+  conflict: 409,
   tooLarge: 413,
   unsupportedType: 415,
   tooMany: 429,

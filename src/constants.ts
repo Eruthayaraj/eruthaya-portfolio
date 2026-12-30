@@ -7,11 +7,21 @@ export const API = {
   adminSettings: '/api/admin/settings',
   adminPhoto: '/api/admin/photo',
   adminContent: '/api/admin/content',
+  certImage: '/api/cert-image/',
+  adminCertImages: '/api/admin/cert-images',
 } as const;
 
 export const ARN_TEXT = {
   empty: 'ARN: to be updated',
   registeredPrefix: 'AMFI-registered Mutual Fund Distributor · ARN-',
+} as const;
+
+export const CERT_IMAGES = {
+  max: 6,
+  captionMax: 120,
+  maxEdge: 1600,
+  jpegQuality: 0.86,
+  sourceMaxBytes: 25 * 1024 * 1024,
 } as const;
 
 export interface Bounds {
@@ -44,6 +54,7 @@ export const SELECTORS = {
   header: '[data-header]',
   sip: '[data-sip]',
   float: '[data-float]',
+  certImage: 'a[data-cert-image]',
   /** The floating button stays away while any of these is on screen. */
   floatBlockers: '.hero__actions, [data-sip], #contact, .site-footer',
 } as const;

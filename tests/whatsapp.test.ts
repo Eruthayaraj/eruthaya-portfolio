@@ -9,7 +9,7 @@ const DEFAULT_LINK =
   "https://wa.me/919025209068?text=Hi%20Eruthaya%2C%20I'd%20like%20to%20know%20more%20about%20mutual%20funds.";
 const noPhoto = { hasPhoto: false, photoVersion: '' };
 const editsFor = (whatsapp: string) =>
-  buildEdits({ texts: {}, sections: [] }, { ...DEFAULT_SETTINGS, whatsapp }, noPhoto);
+  buildEdits({ texts: {}, sections: [] }, { ...DEFAULT_SETTINGS, whatsapp }, noPhoto, []);
 
 describe('WhatsApp number', () => {
   it.each(['', '+91 90252 09068', '12345678', '(12) 3456789-012345'])('accepts "%s"', (whatsapp) => {

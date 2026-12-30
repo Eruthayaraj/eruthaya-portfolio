@@ -6,6 +6,7 @@ import '../src/styles/base.css';
 import './admin.css';
 import type { Content, ContentDefaults } from '../shared/content';
 import { API } from '../src/constants';
+import { initCertImages } from './certImages';
 import { element } from './dom';
 import { hasRiskyWords, toContent, toDraft, type Draft } from './draft';
 import { initPhoto } from './photo';
@@ -42,6 +43,7 @@ function refreshState(): void {
 }
 
 const photo = initPhoto();
+const certImages = initCertImages();
 const sections = initSections(element('[data-sections]'), () => draft as Draft, refreshState);
 
 /** Opens the group holding a rejected field and puts the cursor in it. */
@@ -105,6 +107,8 @@ async function load(): Promise<void> {
   photo.showSaved(settings.hasPhoto ? settings.photoVersion : null);
   showPanel();
   refreshState();
+  // Loaded last and reported in its own card, so a failure never blocks the editor.
+  await certImages.load();
 }
 
 async function put(url: string, body: string): Promise<boolean> {
@@ -200,7 +204,7 @@ loginForm.addEventListener('submit', (event) => {
     }
     password.value = '';
     // After an expired session, keep what was typed instead of loading over it.
-    if (draft && (unsaved() || photo.hasPending())) {
+    if (draft && (unsaved() || photo.hasPending() || certImages.hasPending())) {
       showPanel();
       say('Logged in again. Your changes are still here; press Save to keep them.');
     } else {
@@ -226,7 +230,7 @@ element<HTMLButtonElement>('[data-logout]').addEventListener('click', (event) =>
 });
 
 window.addEventListener('beforeunload', (event) => {
-  if (unsaved() || photo.hasPending()) {
+  if (unsaved() || photo.hasPending() || certImages.hasPending()) {
     event.preventDefault();
   }
 });
